@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 Results</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Lab 9 Results</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Publisher Name</th>
+                <th>Task Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pub in publishers %}
+            <tr>
+                <td>{{ pub.name }}</td>
+                <td>
+                    {% if task_num == "2" %} Total Book Stock: {{ pub.total_stock }}
+                    {% elif task_num == "3" %} Oldest Book Date: {{ pub.oldest_book|date:"M. d, Y" }}
+                    {% elif task_num == "4" %}
+                        Avg: {{ pub.avg_price|stringformat:".1f" }} | Min: {{ pub.min_price }} | Max: {{ pub.max_price }}
+                    {% elif task_num == "5" %} Highly Rated Books Count: {{ pub.high_rated_count }}
+                    {% elif task_num == "6" %} Filtered Books Count: {{ pub.filtered_count }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br><a href="/books/lab9/">Back to Menu</a>
+</body>
+</html>
